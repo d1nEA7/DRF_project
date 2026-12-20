@@ -1,0 +1,32 @@
+from django.urls import path
+from rest_framework.routers import SimpleRouter
+
+import config
+from lms.views import (
+    CourseViewSet,
+    LessonCreateAPIView,
+    LessonListAPIView,
+    LessonDestroyAPIView,
+    LessonUpdateAPIView,
+    LessonRetrieveAPIView,
+)
+from lms.apps import LmsConfig
+
+app_name = LmsConfig.name
+
+router = SimpleRouter()
+router.register(r"", CourseViewSet)
+
+urlpatterns = [
+    path("lessons/", LessonListAPIView.as_view(), name="lesson_list"),
+    path("lessons/create/", LessonCreateAPIView.as_view(), name="lesson_create"),
+    path("lessons/<int:pk>/", LessonRetrieveAPIView.as_view(), name="lesson_retrieve"),
+    path(
+        "lessons/<int:pk>/update/", LessonUpdateAPIView.as_view(), name="lesson_update"
+    ),
+    path(
+        "lessons/<int:pk>/delete/", LessonDestroyAPIView.as_view(), name="lesson_delete"
+    ),
+]
+
+urlpatterns += router.urls
