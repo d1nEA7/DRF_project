@@ -63,6 +63,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 DATABASES = {
     "default": {
+        "SECRET_KEY": os.getenv("SECRET_KEY", "django-insecure-локальный-ключ-для-разработки"),
         "ENGINE": "django.db.backends.postgresql_psycopg2",
         "NAME": os.getenv("NAME"),
         "USER": os.getenv("USER"),
