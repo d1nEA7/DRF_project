@@ -1,5 +1,5 @@
-from django.test import TestCase
 from django.contrib.auth import get_user_model
+from django.test import TestCase
 
 User = get_user_model()
 
@@ -13,6 +13,8 @@ class UserModelTest(TestCase):
         self.assertTrue(user.is_active)
 
     def test_create_superuser(self):
-        admin = User.objects.create_superuser(email="admin@example.com", password="pass123")
+        admin = User.objects.create_superuser(
+            email="admin@example.com", password="pass123"
+        )
         self.assertTrue(admin.is_staff)
         self.assertTrue(admin.is_superuser)

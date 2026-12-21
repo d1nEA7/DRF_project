@@ -1,6 +1,7 @@
 from django.contrib.auth import get_user_model
-from rest_framework.test import APITestCase
 from rest_framework import status
+from rest_framework.test import APITestCase
+
 from lms.models import Course, Lesson
 
 User = get_user_model()
@@ -8,7 +9,9 @@ User = get_user_model()
 
 class CourseAPITestCase(APITestCase):
     def setUp(self):
-        self.user = User.objects.create_user(email="test@example.com", password="pass123")
+        self.user = User.objects.create_user(
+            email="test@example.com", password="pass123"
+        )
         self.course = Course.objects.create(name="Test Course", description="Desc")
 
     def test_list_courses(self):

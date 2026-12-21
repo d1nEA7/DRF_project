@@ -1,7 +1,7 @@
 import os
 from pathlib import Path
 
-from django.conf.global_settings import MEDIA_URL, AUTH_PASSWORD_VALIDATORS
+from django.conf.global_settings import AUTH_PASSWORD_VALIDATORS, MEDIA_URL
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -27,7 +27,6 @@ INSTALLED_APPS = [
     "lms",
     "users",
     "django_filters",
-
 ]
 
 MIDDLEWARE = [
@@ -65,7 +64,9 @@ WSGI_APPLICATION = "config.wsgi.application"
 
 DATABASES = {
     "default": {
-        "SECRET_KEY": os.getenv("SECRET_KEY", "django-insecure-локальный-ключ-для-разработки"),
+        "SECRET_KEY": os.getenv(
+            "SECRET_KEY", "django-insecure-локальный-ключ-для-разработки"
+        ),
         "ENGINE": "django.db.backends.postgresql_psycopg2",
         "NAME": os.getenv("NAME"),
         "USER": os.getenv("USER"),

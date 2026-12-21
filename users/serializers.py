@@ -1,5 +1,6 @@
 from rest_framework import serializers
-from users.models import User, Payment
+
+from users.models import Payment, User
 
 
 class UserSerializer(serializers.ModelSerializer):
@@ -12,5 +13,13 @@ class UserSerializer(serializers.ModelSerializer):
 class PaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Payment
-        fields = ["id", "user", "payment_date", "course", "lesson", "amount", "payment_method"]
+        fields = [
+            "id",
+            "user",
+            "payment_date",
+            "course",
+            "lesson",
+            "amount",
+            "payment_method",
+        ]
         read_only_fields = ["id", "payment_date"]

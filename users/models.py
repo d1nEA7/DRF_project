@@ -1,4 +1,5 @@
-from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
+from django.contrib.auth.models import (AbstractBaseUser, BaseUserManager,
+                                        PermissionsMixin)
 from django.db import models
 
 
@@ -27,16 +28,25 @@ class User(AbstractBaseUser, PermissionsMixin):
         unique=True, verbose_name="Почта", help_text="Укажите почту"
     )
     phone = models.CharField(
-        max_length=35, blank=True, null=True,
-        verbose_name="Телефон", help_text="Укажите телефон"
+        max_length=35,
+        blank=True,
+        null=True,
+        verbose_name="Телефон",
+        help_text="Укажите телефон",
     )
     city = models.CharField(
-        max_length=50, blank=True, null=True,
-        verbose_name="Город", help_text="Укажите ваш город"
+        max_length=50,
+        blank=True,
+        null=True,
+        verbose_name="Город",
+        help_text="Укажите ваш город",
     )
     avatar = models.ImageField(
-        upload_to="users/avatars/", blank=True, null=True,
-        verbose_name="Аватар", help_text="Загрузите аватар"
+        upload_to="users/avatars/",
+        blank=True,
+        null=True,
+        verbose_name="Аватар",
+        help_text="Загрузите аватар",
     )
 
     is_active = models.BooleanField(default=True)
@@ -64,9 +74,7 @@ class Payment(models.Model):
     user = models.ForeignKey(
         User, on_delete=models.CASCADE, verbose_name="Пользователь"
     )
-    payment_date = models.DateTimeField(
-        auto_now_add=True, verbose_name="Дата оплаты"
-    )
+    payment_date = models.DateTimeField(auto_now_add=True, verbose_name="Дата оплаты")
     course = models.ForeignKey(
         "lms.Course",
         on_delete=models.SET_NULL,
@@ -95,4 +103,6 @@ class Payment(models.Model):
         verbose_name_plural = "Платежи"
 
     def __str__(self):
-        return f"{self.user.email} - {self.amount} ({self.get_payment_method_display()})"
+        return (
+            f"{self.user.email} - {self.amount} ({self.get_payment_method_display()})"
+        )

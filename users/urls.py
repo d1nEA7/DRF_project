@@ -1,5 +1,6 @@
 from django.urls import path
-from users.views import UserProfileView, PaymentListView
+
+from users.views import PaymentListView, UserProfileView
 
 app_name = "users"
 

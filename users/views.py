@@ -1,11 +1,10 @@
-from rest_framework.generics import RetrieveUpdateAPIView, ListAPIView
-from rest_framework.permissions import IsAuthenticated
-from users.serializers import UserSerializer, PaymentSerializer
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.filters import OrderingFilter
+from rest_framework.generics import ListAPIView, RetrieveUpdateAPIView
+from rest_framework.permissions import IsAuthenticated
+
 from users.models import Payment
-
-
+from users.serializers import PaymentSerializer, UserSerializer
 
 
 class UserProfileView(RetrieveUpdateAPIView):

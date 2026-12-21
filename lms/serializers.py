@@ -1,4 +1,5 @@
 from rest_framework import serializers
+
 from lms.models import Course, Lesson
 
 
@@ -14,7 +15,14 @@ class CourseSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Course
-        fields = ["id", "name", "description", "preview_image", "lessons_count", "lessons"]
+        fields = [
+            "id",
+            "name",
+            "description",
+            "preview_image",
+            "lessons_count",
+            "lessons",
+        ]
 
     def get_lessons_count(self, obj):
         return obj.lessons.count()
