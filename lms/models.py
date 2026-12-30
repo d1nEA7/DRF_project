@@ -15,6 +15,14 @@ class Course(models.Model):
     description = models.TextField(
         blank=True, null=True, verbose_name="Описание курса", help_text="Опишите курс"
     )
+    owner = models.ForeignKey(
+        "users.User",
+        on_delete=models.CASCADE,
+        related_name="courses",
+        verbose_name="Владелец",
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         verbose_name = "Курс"
@@ -44,6 +52,14 @@ class Lesson(models.Model):
         help_text="Выберите курс",
         blank=True,
         null=True,
+    )
+    owner = models.ForeignKey(
+        "users.User",
+        on_delete=models.CASCADE,
+        related_name="owned_lessons",
+        verbose_name="Владелец",
+        null=True,
+        blank=True,
     )
 
     class Meta:
